@@ -177,6 +177,14 @@ a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visib
 .at-chip-suspected { border-color: var(--warn); color: var(--warn); }
 .at-chip-other { color: var(--muted); }
 
+.at-about { border-top: 1px solid var(--line); padding-top: 28px; }
+.at-about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 28px; }
+.at-about-col { display: grid; gap: 10px; align-content: start; min-width: 0; font-size: 14px; color: var(--muted); }
+.at-about-col p { margin: 0; max-width: 62ch; }
+.at-about-col ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
+.at-about-col strong { color: var(--fg); font-weight: 600; }
+.at-about-col .at-h3 + p, .at-about-col .at-h3 + ul { margin-top: -2px; }
+.at-about-col p + .at-h3 { margin-top: 8px; }
 .at-details summary { cursor: pointer; font-weight: 600; }
 .at-details ul { margin: 8px 0 0; padding-left: 1.2em; display: grid; gap: 4px; max-width: 72ch; color: var(--muted); }
 .at-error { color: var(--bad); font-weight: 600; }

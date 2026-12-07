@@ -15,7 +15,7 @@
     <p class="at-eyebrow"><span class="at-live"><i aria-hidden="true"></i>Live</span> Public reports of intrusions driven by AI agents · through <span id="asof">—</span></p>
     <h1 class="at-title">AI Agent Attack Tracker</h1>
     <p class="at-lede"><b id="l30">—</b> <span id="l30noun">incidents were</span> reported in the last 30 days, <span id="dir">compared with</span> <b id="p30">—</b> in the 30 days before. <b id="tot">—</b> incidents since November 2025, <b id="artexn">—</b> of them linked to ARTEX.</p>
-    <p class="at-updated">Data last checked <span id="updated">—</span>. <a href="#method">How this is counted</a></p>
+    <p class="at-updated">Compiled daily from security vendor research, government advisories and news reports, with AI assistance. Every entry links its source. Data last checked <span id="updated">—</span>. <a href="#about">About this data</a> · <a href="https://github.com/klactu123/ai-agent-attack-tracker/issues/new?template=correction.yml" target="_blank" rel="noopener noreferrer">Report a correction</a></p>
   </header>
 
   <div class="at-tiles">
@@ -109,18 +109,31 @@
     <p class="at-note">Download the data: <a href="data/incidents.csv">incidents.csv</a></p>
   </section>
 
-  <details class="at-details" id="method">
-    <summary>How this is counted</summary>
-    <ul>
-      <li>An incident is a case where an AI agent or agentic framework carried out or drove intrusion steps. Phishing that a chatbot only wrote is left out.</li>
-      <li>Each incident is counted on the day it was made public. The running 30-day total adds up the incidents reported in the 30 days ending that day. All dates are UTC.</li>
-      <li>Advisories, research reports and tool milestones (such as the FBI FLASH alert and ARTEX's release and takedown) appear in the list but are not counted as incidents.</li>
-      <li>ARTEX-linked counts both cases where a source names ARTEX and cases where indicators matched it.</li>
-      <li>Actor types come from how each source describes the actor. GTG-1002 is counted as state-linked because Anthropic attributed it to a Chinese state-sponsored group.</li>
-      <li>New cases are found by a daily automated search of security news and government advisories, compiled with AI assistance. Many links go to news coverage that cites the original source. Some claims are disputed by the named victims, and attribution is often low or moderate confidence. Check the source before you cite a case.</li>
-      <li>Authorized red-team or lab use of ARTEX is not counted.</li>
-    </ul>
-  </details>
+  <section class="at-section at-about" id="about">
+    <h2 class="at-h2">About this data</h2>
+    <div class="at-about-grid">
+      <div class="at-about-col">
+        <h3 class="at-h3">Where entries come from</h3>
+        <p>Every entry comes from a public source: security vendor research (such as CrowdStrike, Microsoft, Palo Alto Unit 42 and Google), government advisories (such as the FBI, CISA, CERT-EU and national cyber centres) and established security news outlets. Each entry links the source it was taken from.</p>
+        <p>An automated search runs once a day. It reads each candidate source in full before anything is added. It never adds an entry from a headline or search snippet, and it leaves out claims that rest only on anonymous sourcing until someone confirms them on the record.</p>
+      </div>
+      <div class="at-about-col">
+        <h3 class="at-h3">What counts</h3>
+        <ul>
+          <li><strong>Incidents</strong> are cases where an AI agent or agentic framework carried out or drove intrusion steps against a real target. Each is counted on the day it was made public, in UTC.</li>
+          <li><strong>Advisories, research and milestones</strong> (for example, government alerts and ARTEX's release and takedown) are listed but not counted as incidents.</li>
+          <li><strong>Left out:</strong> phishing that a chatbot only wrote, honeypots and other controlled experiments, predictions, and authorized red-team or lab use.</li>
+          <li><strong>ARTEX-linked</strong> means a source names ARTEX or reports that indicators matched it.</li>
+        </ul>
+      </div>
+      <div class="at-about-col">
+        <h3 class="at-h3">Limits</h3>
+        <p>Entries reflect what the sources reported. They are not independently verified. Some named organizations dispute the reported breaches, and attribution is often low or moderate confidence; actor types follow the source's own description. Check the linked source before you cite a case.</p>
+        <h3 class="at-h3">Corrections</h3>
+        <p>If an entry is wrong, missing context, or concerns your organization, <a href="https://github.com/klactu123/ai-agent-attack-tracker/issues/new?template=correction.yml" target="_blank" rel="noopener noreferrer">report a correction</a> (a free GitHub account is needed). Accepted corrections are applied to the data, and every change is recorded in the <a href="https://github.com/klactu123/ai-agent-attack-tracker/commits/main/data/incidents.csv" target="_blank" rel="noopener noreferrer">public change history</a>.</p>
+      </div>
+    </div>
+  </section>
 
   <p class="at-error" id="load-error" hidden>The tracker data did not load. Reload the page to try again.</p>
 </main>

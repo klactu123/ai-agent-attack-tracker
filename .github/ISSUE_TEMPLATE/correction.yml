@@ -1,0 +1,51 @@
+name: Correction to an entry
+description: Report an error, a dispute or missing context in a tracker entry.
+title: "Correction: "
+labels: ["correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep the tracker accurate. Corrections are reviewed and, when accepted, applied in the data with a note in the commit history. Please don't include passwords, personal data or anything confidential: issues on this repository are public.
+  - type: input
+    id: entry
+    attributes:
+      label: Which entry?
+      description: The event name and reported date as shown on the site.
+      placeholder: "e.g. Nov 19, 2026 — European Commission staff systems hit"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of correction?
+      options:
+        - A fact is wrong (date, target, impact, outcome)
+        - Attribution or actor is wrong
+        - ARTEX link is wrong
+        - The source is wrong, broken or doesn't support the entry
+        - The entry should be removed
+        - Missing context (for example, a dispute or official response)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What should it say instead?
+      description: Explain what is wrong and what is correct.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Supporting sources
+      description: Links to public statements, advisories or reporting that support the correction.
+  - type: dropdown
+    id: affiliation
+    attributes:
+      label: Are you writing on behalf of an organization named in the entry?
+      options:
+        - "No"
+        - "Yes"
+        - Prefer not to say
