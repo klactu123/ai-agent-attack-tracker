@@ -12,7 +12,7 @@
 <body>
 <main class="at">
   <header class="at-head" id="summary">
-    <p class="at-eyebrow">Public reports of intrusions driven by AI agents · through <span id="asof">—</span></p>
+    <p class="at-eyebrow"><span class="at-live"><i aria-hidden="true"></i>Live</span> Public reports of intrusions driven by AI agents · through <span id="asof">—</span></p>
     <h1 class="at-title">AI Agent Attack Tracker</h1>
     <p class="at-lede"><b id="l30">—</b> <span id="l30noun">incidents were</span> reported in the last 30 days, <span id="dir">compared with</span> <b id="p30">—</b> in the 30 days before. <b id="tot">—</b> incidents since November 2025, <b id="artexn">—</b> of them linked to ARTEX.</p>
     <p class="at-updated">Data last checked <span id="updated">—</span>. <a href="#method">How this is counted</a></p>
@@ -62,10 +62,12 @@
   <section class="at-section" id="map-section">
     <div class="at-section-head">
       <h2 class="at-h2">Where the attacks landed</h2>
-      <div class="at-map-key" id="mapkey"></div>
     </div>
     <div class="at-map-wrap">
-      <div class="at-map" id="map"></div>
+      <div class="at-map-panel">
+        <div class="at-map-key" id="mapkey"></div>
+        <div class="at-map" id="map"></div>
+      </div>
       <div class="at-side">
         <h3 class="at-h3">Incidents by country</h3>
         <div class="at-bars at-bars-tight" id="countries"></div>
@@ -73,7 +75,7 @@
         <div class="at-chips" id="unplaced"></div>
       </div>
     </div>
-    <p class="at-note">Shading counts every incident whose sources name the targeted country, across the whole tracker. Campaigns that hit many countries, a whole region, or an undisclosed target are listed beside the map instead.</p>
+    <p class="at-note">Shading counts every incident whose sources name the targeted country, across the whole tracker. Pulsing beacons mark countries hit by attacks linked to ARTEX. Campaigns that hit many countries, a whole region, or an undisclosed target are listed beside the map instead.</p>
   </section>
 
   <div class="at-two">

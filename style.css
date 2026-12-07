@@ -104,15 +104,53 @@ a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visib
 .at-tip strong { font-weight: 600; }
 .at-tip-ev { color: var(--muted); }
 
+/* Live indicator */
+.at-live { display: inline-flex; align-items: center; gap: 6px; margin-right: 8px; padding: 1px 8px 1px 6px; border: 1px solid var(--bad); border-radius: 999px; color: var(--bad); font-weight: 600; letter-spacing: .08em; }
+.at-live i { position: relative; width: 7px; height: 7px; border-radius: 50%; background: var(--bad); display: inline-block; }
+.at-live i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--bad); }
+
+/* Trend chart caps on thin daily bars */
+.at-cap { fill: var(--bar); stroke: var(--bg); stroke-width: 1.5; }
+.at-cap-artex { fill: var(--artex); }
+
+/* Map: a deliberately dark situation-board panel in both themes */
+.at-map-panel {
+  --mp-bg: #0b1016; --mp-ocean: #0f1721; --mp-grat: rgba(148, 170, 196, .09); --mp-land: #1c2733; --mp-edge: #0b1016;
+  --mp-heat: #ff4d3d; --mp-beacon: #ff5a47; --mp-steady: #ffb3a7; --mp-text: #b7c3d0;
+  background: radial-gradient(120% 90% at 50% 40%, #121c27 0%, var(--mp-bg) 70%);
+  border: 1px solid #1d2733; border-radius: var(--radius); padding: 12px 12px 8px;
+  display: grid; gap: 8px; min-width: 0; position: relative; overflow: hidden;
+}
+.at-map-panel .at-map-key { color: var(--mp-text); justify-content: flex-end; flex-wrap: wrap; }
+.at-map-panel .at-map-key i { background: var(--mp-heat); }
+.at-map-panel .at-map-key i.at-key-zero { background: var(--mp-land); }
+.at-map-panel .at-map-key .at-key-beacon { width: 9px; height: 9px; border-radius: 50%; background: var(--mp-beacon); box-shadow: 0 0 0 3px rgba(255, 90, 71, .25); }
+.at-map-panel .at-map-key .at-key-steady { width: 7px; height: 7px; border-radius: 50%; background: var(--mp-steady); }
+.at-sphere { fill: var(--mp-ocean); stroke: #1d2733; stroke-width: 1; }
+.at-grat { fill: none; stroke: var(--mp-grat); stroke-width: .6; }
+.at-map-panel .at-land { fill: var(--mp-land); stroke: var(--mp-edge); stroke-width: .5; }
+.at-map-panel .at-land-hit { fill: var(--mp-heat); }
+.at-map-panel .at-land:hover { stroke: #e6edf3; stroke-width: 1; }
+.at-steady { fill: var(--mp-steady); stroke: var(--mp-bg); stroke-width: 1; pointer-events: none; }
+.at-beacon-core { fill: var(--mp-beacon); stroke: #ffe1dc; stroke-width: 1; pointer-events: none; filter: drop-shadow(0 0 4px rgba(255, 77, 61, .9)); }
+.at-ripple { fill: none; stroke: var(--mp-beacon); stroke-width: 1.5; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; pointer-events: none; opacity: .5; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .at-live i::after { animation: at-live 1.8s ease-out infinite; }
+  .at-ripple { opacity: 0; animation: at-ripple 2.4s cubic-bezier(.2, .6, .3, 1) infinite; }
+  .at-ripple.at-ripple-2 { animation-delay: 1.2s; }
+  .at-beacon-core { animation: at-throb 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .at-dot-live { animation: at-throb 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+}
+@keyframes at-live { from { transform: scale(1); opacity: .8; } to { transform: scale(3.2); opacity: 0; } }
+@keyframes at-ripple { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(6); opacity: 0; } }
+@keyframes at-throb { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+
 .at-map-wrap { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 32px; align-items: start; }
 @container (max-width: 720px) { .at-map-wrap { grid-template-columns: minmax(0, 1fr); } }
-.at-land { fill: var(--grid); stroke: var(--bg); stroke-width: .5; }
-.at-land-hit { fill: var(--heat); }
-.at-ring { fill: none; stroke: var(--heat); stroke-width: 1.5; pointer-events: none; }
 .at-map-key { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .at-map-key span { display: inline-flex; align-items: center; gap: 4px; }
-.at-map-key i { display: inline-block; width: 18px; height: 10px; border-radius: 2px; background: var(--heat); }
-.at-map-key i.at-key-zero { background: var(--grid); }
+.at-map-key i { display: inline-block; width: 18px; height: 10px; border-radius: 2px; }
 .at-side { display: grid; gap: 12px; min-width: 0; }
 .at-chips { display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; }
 

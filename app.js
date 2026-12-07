@@ -54,8 +54,8 @@
     const m = new Map();
     for (const r of rows.filter(isIncident)) {
       for (const c of (r.countries || '').split(';').map((s) => s.trim()).filter(Boolean)) {
-        const e = m.get(c) || { name: c, n: 0, events: [] };
-        e.n += 1; e.events.push(r.event); m.set(c, e);
+        const e = m.get(c) || { name: c, n: 0, artex: 0, events: [] };
+        e.n += 1; if (isArtex(r)) e.artex += 1; e.events.push(r.event); m.set(c, e);
       }
     }
     return [...m.values()].sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
@@ -114,10 +114,13 @@
       .attr('x', (r) => x(r.d)).attr('width', bw).attr('y', (r) => y(r.incidents)).attr('height', (r) => y(0) - y(r.incidents));
     svg.append('g').selectAll('rect').data(hits.filter((r) => r.artex > 0)).join('rect').attr('class', 'at-bar-artex')
       .attr('x', (r) => x(r.d)).attr('width', bw).attr('y', (r) => y(r.artex)).attr('height', (r) => y(0) - y(r.artex));
+    svg.append('g').selectAll('circle').data(hits).join('circle')
+      .attr('class', (r) => r.artex > 0 ? 'at-cap at-cap-artex' : 'at-cap')
+      .attr('cx', (r) => x(r.d) + bw / 2).attr('cy', (r) => y(r.incidents)).attr('r', 3.5);
     svg.append('path').datum(rows).attr('class', 'at-trend')
       .attr('d', d3.line().x((r) => x(r.d) + bw / 2).y((r) => y(r.rolling)));
     const end = rows[rows.length - 1];
-    svg.append('circle').attr('class', 'at-dot').attr('cx', x(end.d) + bw / 2).attr('cy', y(end.rolling)).attr('r', 3.5);
+    svg.append('circle').attr('class', 'at-dot at-dot-live').attr('cx', x(end.d) + bw / 2).attr('cy', y(end.rolling)).attr('r', 3.5);
     const guide = svg.append('line').attr('class', 'at-guide').attr('y1', m.top).attr('y2', H - m.bottom).attr('visibility', 'hidden');
     const tip = el('div', 'at-tip'); tip.hidden = true; host.append(tip);
     const bis = d3.bisector((r) => r.d).center;
@@ -165,24 +168,34 @@
     const path = d3.geoPath(proj);
     const H = Math.ceil(path.bounds(fc)[1][1]) + 2;
     const svg = d3.select(host).append('svg').attr('viewBox', `0 0 ${W} ${H}`)
-      .attr('role', 'img').attr('aria-label', 'World map shaded by the number of AI-agent incidents reported against each country');
+      .attr('role', 'img').attr('aria-label', 'World map shaded by the number of AI-agent incidents reported against each country, with pulsing beacons on countries hit by ARTEX-linked attacks');
     const tip = el('div', 'at-tip'); tip.hidden = true;
+    svg.append('path').datum({ type: 'Sphere' }).attr('class', 'at-sphere').attr('d', path);
+    svg.append('path').datum(d3.geoGraticule10()).attr('class', 'at-grat').attr('d', path);
     svg.append('g').selectAll('path').data(land).join('path')
       .attr('class', (f) => byName.has(f.properties.name) ? 'at-land at-land-hit' : 'at-land')
       .attr('d', path)
       .attr('fill-opacity', (f) => byName.has(f.properties.name) ? shade(byName.get(f.properties.name).n) : null)
       .on('pointermove', (ev, f) => {
         const r = byName.get(f.properties.name);
-        const parts = [el('strong', null, f.properties.name), el('span', null, r ? `${r.n} ${r.n === 1 ? 'incident' : 'incidents'}` : 'No incidents reported')];
+        const parts = [el('strong', null, f.properties.name), el('span', null, r ? `${r.n} ${r.n === 1 ? 'incident' : 'incidents'}` + (r.artex ? `, ${r.artex} ARTEX-linked` : '') : 'No incidents reported')];
         if (r) parts.push(el('span', 'at-tip-ev', r.events.join('; ')));
         tip.replaceChildren(...parts); tip.hidden = false;
         const [px, py] = d3.pointer(ev, host);
         placeTip(tip, host, px, py - 10);
       })
       .on('pointerleave', () => { tip.hidden = true; });
-    svg.append('g').selectAll('circle').data(land.filter((f) => byName.has(f.properties.name))).join('circle')
-      .attr('class', 'at-ring').attr('transform', (f) => `translate(${path.centroid(f)})`)
-      .attr('r', (f) => 2.5 + 1.5 * byName.get(f.properties.name).n);
+    const hit = land.filter((f) => byName.has(f.properties.name));
+    const at = (f) => path.centroid(f);
+    const steady = hit.filter((f) => !byName.get(f.properties.name).artex);
+    const beacons = hit.filter((f) => byName.get(f.properties.name).artex);
+    svg.append('g').selectAll('circle').data(steady).join('circle').attr('class', 'at-steady')
+      .attr('cx', (f) => at(f)[0]).attr('cy', (f) => at(f)[1]).attr('r', (f) => 2.5 + byName.get(f.properties.name).n);
+    const bg = svg.append('g').selectAll('g').data(beacons).join('g');
+    for (const cls of ['at-ripple', 'at-ripple at-ripple-2']) {
+      bg.append('circle').attr('class', cls).attr('cx', (f) => at(f)[0]).attr('cy', (f) => at(f)[1]).attr('r', 4);
+    }
+    bg.append('circle').attr('class', 'at-beacon-core').attr('cx', (f) => at(f)[0]).attr('cy', (f) => at(f)[1]).attr('r', 4);
     host.append(tip);
 
     const key = $('mapkey');
@@ -192,6 +205,8 @@
       const w = el('span'); const i = el('i'); i.style.opacity = shade(s);
       w.append(i, document.createTextNode(String(s))); key.append(w);
     }
+    const b = el('span'); b.append(el('i', 'at-key-beacon'), document.createTextNode('ARTEX-linked')); key.append(b);
+    const st = el('span'); st.append(el('i', 'at-key-steady'), document.createTextNode('Other incidents')); key.append(st);
 
     drawBars('countries', countries);
     const chips = $('unplaced');
