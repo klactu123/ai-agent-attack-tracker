@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agent Attack Tracker</title>
+<meta name="description" content="A daily-updated tracker of publicly reported intrusions carried out or driven by AI agents.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="at">
+  <header class="at-head" id="summary">
+    <p class="at-eyebrow">Public reports of intrusions driven by AI agents · through <span id="asof">—</span></p>
+    <h1 class="at-title">AI Agent Attack Tracker</h1>
+    <p class="at-lede"><b id="l30">—</b> <span id="l30noun">incidents were</span> reported in the last 30 days, <span id="dir">compared with</span> <b id="p30">—</b> in the 30 days before. <b id="tot">—</b> incidents since November 2025, <b id="artexn">—</b> of them linked to ARTEX.</p>
+    <p class="at-updated">Data last checked <span id="updated">—</span>. <a href="#method">How this is counted</a></p>
+  </header>
+
+  <div class="at-tiles">
+    <div class="at-tile">
+      <div class="at-label">Last 7 days</div>
+      <div class="at-big" id="last7">—</div>
+      <div class="at-sub"><span id="chg7">—</span> vs the 7 days before</div>
+    </div>
+    <div class="at-tile">
+      <div class="at-label">Last 30 days</div>
+      <div class="at-big" id="last30">—</div>
+      <div class="at-sub"><span id="chg30">—</span> vs the 30 days before</div>
+    </div>
+    <div class="at-tile">
+      <div class="at-label">Days since last report</div>
+      <div class="at-big" id="since">—</div>
+      <div class="at-sub">Latest: <span id="latest">—</span></div>
+    </div>
+    <div class="at-tile">
+      <div class="at-label">Breaches or thefts</div>
+      <div class="at-big" id="breaches">—</div>
+      <div class="at-sub">claimed or confirmed, since Nov 2025</div>
+    </div>
+  </div>
+
+  <section class="at-section" id="trend-section">
+    <div class="at-section-head">
+      <h2 class="at-h2">Incidents reported per day</h2>
+      <div class="at-seg" role="group" aria-label="Time range">
+        <button type="button" data-range="90" aria-pressed="false">90 days</button>
+        <button type="button" data-range="365" aria-pressed="false">12 months</button>
+        <button type="button" data-range="all" aria-pressed="true">All</button>
+      </div>
+    </div>
+    <div class="at-legend">
+      <span><i class="at-sw at-sw-bar"></i>Incidents that day</span>
+      <span><i class="at-sw at-sw-artex"></i>ARTEX-linked</span>
+      <span><i class="at-sw at-sw-line"></i>Running 30-day total</span>
+    </div>
+    <div class="at-chart" id="trend"></div>
+    <p class="at-note">Counts are small, so a single report moves the line. Dates are when a case was made public, not when the attack happened. Advisories, research and tool milestones are listed below but not counted.</p>
+  </section>
+
+  <section class="at-section" id="map-section">
+    <div class="at-section-head">
+      <h2 class="at-h2">Where the attacks landed</h2>
+      <div class="at-map-key" id="mapkey"></div>
+    </div>
+    <div class="at-map-wrap">
+      <div class="at-map" id="map"></div>
+      <div class="at-side">
+        <h3 class="at-h3">Incidents by country</h3>
+        <div class="at-bars at-bars-tight" id="countries"></div>
+        <h3 class="at-h3">Not tied to one country</h3>
+        <div class="at-chips" id="unplaced"></div>
+      </div>
+    </div>
+    <p class="at-note">Shading counts every incident whose sources name the targeted country, across the whole tracker. Campaigns that hit many countries, a whole region, or an undisclosed target are listed beside the map instead.</p>
+  </section>
+
+  <div class="at-two">
+    <section class="at-section">
+      <h2 class="at-h2">Incidents by target region</h2>
+      <div class="at-bars" id="regions"></div>
+    </section>
+    <section class="at-section">
+      <h2 class="at-h2">Incidents by who was behind them</h2>
+      <div class="at-bars" id="actors"></div>
+    </section>
+  </div>
+
+  <section class="at-section" id="ledger-section">
+    <div class="at-section-head">
+      <h2 class="at-h2">Every report, newest first</h2>
+      <select id="ledger-filter" class="at-select" aria-label="Which records to show">
+        <option value="all">All records</option>
+        <option value="Incident">Incidents only</option>
+        <option value="artex">ARTEX-linked only</option>
+      </select>
+    </div>
+    <div class="at-table-wrap">
+      <table class="at-table">
+        <thead>
+          <tr><th>Reported</th><th>Event</th><th>Region</th><th>Actor</th><th>ARTEX</th><th>Outcome</th><th>Source</th></tr>
+        </thead>
+        <tbody id="ledger"></tbody>
+      </table>
+    </div>
+    <p class="at-note">Download the data: <a href="data/incidents.csv">incidents.csv</a></p>
+  </section>
+
+  <details class="at-details" id="method">
+    <summary>How this is counted</summary>
+    <ul>
+      <li>An incident is a case where an AI agent or agentic framework carried out or drove intrusion steps. Phishing that a chatbot only wrote is left out.</li>
+      <li>Each incident is counted on the day it was made public. The running 30-day total adds up the incidents reported in the 30 days ending that day. All dates are UTC.</li>
+      <li>Advisories, research reports and tool milestones (such as the FBI FLASH alert and ARTEX's release and takedown) appear in the list but are not counted as incidents.</li>
+      <li>ARTEX-linked counts both cases where a source names ARTEX and cases where indicators matched it.</li>
+      <li>Actor types come from how each source describes the actor. GTG-1002 is counted as state-linked because Anthropic attributed it to a Chinese state-sponsored group.</li>
+      <li>New cases are found by a daily automated search of security news and government advisories, compiled with AI assistance. Many links go to news coverage that cites the original source. Some claims are disputed by the named victims, and attribution is often low or moderate confidence. Check the source before you cite a case.</li>
+      <li>Authorized red-team or lab use of ARTEX is not counted.</li>
+    </ul>
+  </details>
+
+  <p class="at-error" id="load-error" hidden>The tracker data did not load. Reload the page to try again.</p>
+</main>
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/topojson-client.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
