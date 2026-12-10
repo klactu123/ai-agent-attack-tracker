@@ -100,7 +100,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visib
 /* Map: a deliberately dark situation-board panel in both themes */
 .at-map-panel {
   --mp-bg: #070a0e; --mp-ocean: #0c1520; --mp-grat: rgba(148, 170, 196, .09); --mp-land: #1c2733; --mp-edge: #0b1016;
-  --mp-heat: #ff4d3d; --mp-beacon: #ff5a47; --mp-steady: #ffb3a7; --mp-text: #b7c3d0;
+  --mp-heat: #3b8cff; --mp-beacon: #ff5a47; --mp-steady: #e6f0ff; --mp-text: #b7c3d0;
   background: radial-gradient(120% 90% at 50% 40%, #0f1a28 0%, var(--mp-bg) 70%);
   border: 1px solid #1d2733; border-radius: var(--radius); padding: 12px 12px 8px;
   display: grid; gap: 8px; min-width: 0; position: relative; overflow: hidden;
