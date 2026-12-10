@@ -61,6 +61,21 @@
     return [...m.values()].sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
   }
 
+  // Optional `places` column: "Name@lat,lon;Name@lat,lon", filled only when a source names the place.
+  function byPlace(rows) {
+    const m = new Map();
+    for (const r of rows.filter(isIncident)) {
+      for (const p of (r.places || '').split(';').map((s) => s.trim()).filter(Boolean)) {
+        const [name, ll] = p.split('@');
+        const [lat, lon] = (ll || '').split(',').map(Number);
+        if (!name || !isFinite(lat) || !isFinite(lon)) continue;
+        const e = m.get(name) || { name: name.trim(), lat, lon, n: 0, artex: 0, events: [] };
+        e.n += 1; if (isArtex(r)) e.artex += 1; e.events.push(r.event); m.set(name, e);
+      }
+    }
+    return [...m.values()];
+  }
+
   // ---- Drawing --------------------------------------------------------------
 
   function drawSummary(s) {
@@ -155,7 +170,7 @@
     }
   }
 
-  function drawMap(world, countries, unplaced) {
+  function drawMap(world, countries, unplaced, places) {
     const host = $('map');
     host.replaceChildren();
     const byName = new Map(countries.map((r) => [r.name, r]));
@@ -196,6 +211,17 @@
       bg.append('circle').attr('class', cls).attr('cx', (f) => at(f)[0]).attr('cy', (f) => at(f)[1]).attr('r', 4);
     }
     bg.append('circle').attr('class', 'at-beacon-core').attr('cx', (f) => at(f)[0]).attr('cy', (f) => at(f)[1]).attr('r', 4);
+    const pts = places.map((p) => ({ ...p, xy: proj([p.lon, p.lat]) })).filter((p) => p.xy);
+    const pg = svg.append('g').selectAll('g').data(pts).join('g').attr('class', (p) => p.artex ? 'at-place at-place-artex' : 'at-place');
+    pg.filter((p) => p.artex).append('circle').attr('class', 'at-ripple').attr('cx', (p) => p.xy[0]).attr('cy', (p) => p.xy[1]).attr('r', 3);
+    pg.append('circle').attr('class', 'at-place-dot').attr('cx', (p) => p.xy[0]).attr('cy', (p) => p.xy[1]).attr('r', 3)
+      .on('pointermove', (ev, p) => {
+        tip.replaceChildren(el('strong', null, p.name), el('span', null, `${p.n} ${p.n === 1 ? 'incident' : 'incidents'} named here` + (p.artex ? `, ${p.artex} ARTEX-linked` : '')), el('span', 'at-tip-ev', p.events.join('; ')));
+        tip.hidden = false;
+        const [px, py] = d3.pointer(ev, host);
+        placeTip(tip, host, px, py - 10);
+      })
+      .on('pointerleave', () => { tip.hidden = true; });
     host.append(tip);
 
     const key = $('mapkey');
@@ -207,6 +233,7 @@
     }
     const b = el('span'); b.append(el('i', 'at-key-beacon'), document.createTextNode('ARTEX-linked')); key.append(b);
     const st = el('span'); st.append(el('i', 'at-key-steady'), document.createTextNode('Other incidents')); key.append(st);
+    if (pts.length) { const pl = el('span'); pl.append(el('i', 'at-key-place'), document.createTextNode('Named state or city')); key.append(pl); }
 
     drawBars('countries', countries);
     const chips = $('unplaced');
@@ -263,9 +290,10 @@
     const s = summary(rows);
     const countries = byCountry(rows);
     const unplaced = countBy(rows.filter((r) => !r.countries), 'region', 'Undisclosed');
+    const places = byPlace(rows);
     const redraw = () => {
       drawTrend(days);
-      drawMap(world, countries, unplaced);
+      drawMap(world, countries, unplaced, places);
     };
     drawSummary(s);
     drawBars('regions', countBy(rows, 'region', 'Undisclosed'));
