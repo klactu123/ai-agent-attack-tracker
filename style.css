@@ -133,12 +133,21 @@ a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visib
 @keyframes at-ripple { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(6); opacity: 0; } }
 @keyframes at-throb { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
 
-.at-map-wrap { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 32px; align-items: start; }
-@container (max-width: 720px) { .at-map-wrap { grid-template-columns: minmax(0, 1fr); } }
+/* Map spans wider than the reading column on big screens; the country lists sit underneath. */
+.at-map-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
+.at-map-panel { --map-w: min(1600px, calc(100vw - 48px)); }
+@media (min-width: 1200px) {
+  .at-map-panel { width: var(--map-w); margin-left: calc((100% - var(--map-w)) / 2); }
+}
+.at-side { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+.at-side-col { display: grid; gap: 12px; min-width: 0; align-content: start; }
+@container (max-width: 720px) { .at-side { grid-template-columns: minmax(0, 1fr); } }
+.at-bars.at-bars-cols { display: block; columns: 2; column-gap: 32px; }
+.at-bars-cols .at-bar-row { break-inside: avoid; margin-bottom: 8px; }
+@container (max-width: 720px) { .at-bars.at-bars-cols { columns: 1; } }
 .at-map-key { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .at-map-key span { display: inline-flex; align-items: center; gap: 4px; }
 .at-map-key i { display: inline-block; width: 18px; height: 10px; border-radius: 2px; }
-.at-side { display: grid; gap: 12px; min-width: 0; }
 .at-chips { display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; }
 
 .at-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 32px; }
