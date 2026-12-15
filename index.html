@@ -9,7 +9,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0b0d10">
 <meta name="color-scheme" content="dark">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <main class="at">
@@ -115,6 +115,15 @@
     <p class="at-note">Download the data: <a href="data/incidents.csv">incidents.csv</a></p>
   </section>
 
+  <section class="at-section" id="related-section">
+    <div class="at-section-head">
+      <h2 class="at-h2">Related articles</h2>
+    </div>
+    <p class="at-note">Explainers from government cyber agencies and security firms on how AI-driven attacks work. They describe methods, not specific attacks, so they are not counted above.</p>
+    <ul class="at-related" id="related"></ul>
+    <p class="at-note">Download the list: <a href="data/related.csv">related.csv</a></p>
+  </section>
+
   <section class="at-section at-about" id="about">
     <h2 class="at-h2">About this data</h2>
     <div class="at-about-grid">
@@ -127,7 +136,7 @@
         <h3 class="at-h3">What counts</h3>
         <ul>
           <li><strong>Incidents</strong> are cases where an AI agent or agentic framework carried out or drove intrusion steps against a real target. Each is counted on the day it was made public, in UTC.</li>
-          <li><strong>Advisories and research</strong> (government alerts and security firms' investigations of real attacks) are listed but not counted as incidents. Explainers, trend pieces and tool news are left out.</li>
+          <li><strong>Advisories and research</strong> (government alerts and security firms' investigations of real attacks) are listed but not counted as incidents. Explainers on attack methods are listed separately under <a href="#related-section">Related articles</a>; tool news is left out.</li>
           <li><strong>Left out:</strong> phishing that a chatbot only wrote, honeypots and other controlled experiments, predictions, and authorized red-team or lab use.</li>
           <li><strong>ARTEX-linked</strong> means a source names ARTEX or reports that indicators matched it.</li>
         </ul>
@@ -146,6 +155,6 @@
 </main>
 <script src="vendor/d3.min.js"></script>
 <script src="vendor/topojson-client.min.js"></script>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

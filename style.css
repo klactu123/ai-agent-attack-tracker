@@ -185,3 +185,12 @@ a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visib
 .at-details ul { margin: 8px 0 0; padding-left: 1.2em; display: grid; gap: 4px; max-width: 72ch; color: var(--muted); }
 .at-error { color: var(--bad); font-weight: 600; }
 .at-fail { color: var(--bad); font-size: 13px; }
+
+/* Related articles */
+.at-related { list-style: none; margin: 0; padding: 0; display: grid; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+.at-rel { display: grid; gap: 2px; padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 13px; }
+.at-rel:last-child { border-bottom: 0; }
+.at-rel-meta { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.at-rel a.at-ev { color: var(--fg); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.at-rel a.at-ev:hover { text-decoration-color: currentColor; }
+.at-rel .at-imp { max-width: 90ch; }

@@ -271,14 +271,38 @@
     }
   }
 
+  function drawRelated(items) {
+    const ul = $('related');
+    ul.replaceChildren();
+    const list = items.slice().sort((a, b) => (b.published || '').localeCompare(a.published || ''));
+    for (const r of list) {
+      const li = el('li', 'at-rel');
+      const meta = el('span', 'at-rel-meta', [r.published ? niceDay(parseDay(r.published)) : '', r.source_name].filter(Boolean).join(' · '));
+      let title;
+      if (/^https?:\/\//.test(r.source_url || '')) {
+        title = el('a', 'at-ev', r.title);
+        title.href = r.source_url; title.target = '_blank'; title.rel = 'noopener noreferrer';
+      } else title = el('span', 'at-ev', r.title);
+      li.append(meta, title, el('span', 'at-imp', r.summary || ''));
+      ul.append(li);
+    }
+    $('related-section').hidden = list.length === 0;
+  }
+
+  function parseCsv(text) {
+    const [head, ...body] = d3.csvParseRows(text);
+    return body.filter((r) => r.length > 1).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] == null ? '' : r[i]])));
+  }
+
+  // Related articles load on their own so a problem there never blocks the tracker.
+  d3.text('data/related.csv', { cache: 'no-cache' }).then((t) => drawRelated(parseCsv(t)))
+    .catch(() => { $('related-section').hidden = true; });
+
   // ---- Load -----------------------------------------------------------------
 
   Promise.all([
     // Parse rows by hand: d3.csv builds row objects with Function(), which the page's security policy blocks.
-    d3.text('data/incidents.csv', { cache: 'no-cache' }).then((text) => {
-      const [head, ...body] = d3.csvParseRows(text);
-      return body.filter((r) => r.length > 1).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] == null ? '' : r[i]])));
-    }),
+    d3.text('data/incidents.csv', { cache: 'no-cache' }).then(parseCsv),
     d3.json('data/countries-110m.json'),
     d3.json('data/meta.json', { cache: 'no-cache' }).catch(() => null)
   ]).then(([rows, world, meta]) => {
