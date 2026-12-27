@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Related articles | AI Agent Attack Tracker</title>
+<meta name="description" content="Explainers from government cyber agencies and security firms on how AI-driven attacks work.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b0d10">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="style.css?v=7">
+</head>
+<body>
+<main class="at">
+  <header class="at-head">
+    <p class="at-eyebrow"><a href="./">&larr; AI Agent Attack Tracker</a></p>
+    <h1 class="at-title">Related articles</h1>
+    <p class="at-lede">Explainers from government cyber agencies and security firms on how AI-driven attacks work. They describe methods, not specific attacks, so they are not counted on the tracker.</p>
+  </header>
+  <section class="at-section">
+    <ul class="at-related" id="related"></ul>
+    <p class="at-note">Download the list: <a href="data/related.csv">related.csv</a></p>
+  </section>
+  <p class="at-error" id="load-error" hidden>The list did not load. Reload the page to try again.</p>
+</main>
+<script src="vendor/d3.min.js"></script>
+<script src="related.js?v=1"></script>
+</body>
+</html>
