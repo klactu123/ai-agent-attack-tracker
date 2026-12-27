@@ -194,3 +194,8 @@ a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visib
 .at-rel a.at-ev { color: var(--fg); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 .at-rel a.at-ev:hover { text-decoration-color: currentColor; }
 .at-rel .at-imp { max-width: 90ch; }
+
+/* Top button */
+.at-topnav { display: flex; justify-content: flex-end; }
+.at-btn { display: inline-block; font-size: 13px; font-weight: 600; color: var(--fg); text-decoration: none; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 12px; }
+.at-btn:hover { border-color: var(--accent); color: var(--accent); }
